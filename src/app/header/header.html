@@ -1,0 +1,12 @@
+<nav class="navbar">
+  <h3 class="logo"> Admin Dashboard</h3>
+  <ul class="nav-links">
+    <li><a routerLink="/dashboard/products">Show Products</a></li>
+    <li><a routerLink="/dashboard/products/add">Add Product</a></li>
+    <li><a routerLink="/dashboard/products/hide">Hide Product</a></li>
+    <li> <button mat-raised-button color="warn" (click)="logout()">
+      🚪 Logout
+    </button></li>
+  </ul>
+</nav>
+<router-outlet></router-outlet>

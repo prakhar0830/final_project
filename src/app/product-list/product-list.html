@@ -1,0 +1,38 @@
+<h2>📦 Product List</h2>
+
+<div class="toolbar">
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Search by category</mat-label>
+    <input matInput type="text" [(ngModel)]="searchCategory" />
+  </mat-form-field>
+
+  <div class="toolbar-buttons">
+    <button mat-stroked-button color="primary" (click)="refreshProducts()">
+      <mat-icon>refresh</mat-icon> Refresh
+    </button>
+    <button mat-raised-button color="accent" routerLink="/dashboard/products/add">
+      <mat-icon>add</mat-icon> Add Product
+    </button>
+  </div>
+</div>
+
+<!-- Animation applied here -->
+<div class="product-container" [@listAnimation]="products.length">
+  <mat-card class="product-card" *ngFor="let p of products | categoryFilter: searchCategory">
+    <img mat-card-image [src]="p.thumbnail" alt="{{ p.title }}">
+    <mat-card-content>
+      <h3>{{ p.title }}</h3>
+      <p><strong>ID:</strong> {{ p.id }}</p>
+      <p><strong>Category:</strong> {{ p.category }}</p>
+      <p><strong>Price:</strong> ${{ p.price }}</p>
+    </mat-card-content>
+    <mat-card-actions class="actions">
+      <button mat-raised-button color="primary" (click)="editProduct(p.id)">
+        <mat-icon>edit</mat-icon> Edit
+      </button>
+      <button mat-raised-button color="warn" (click)="deleteProduct(p.id)">
+        <mat-icon>delete</mat-icon> Delete
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
