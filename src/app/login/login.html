@@ -1,23 +1,32 @@
 <div class="login-page">
-  <h1> CRUD APPLICATION</h1>
+  <h1 class="app-title">CRUD APPLICATION</h1>
 
   <mat-card class="login-card">
-    <h2>Admin Login</h2>
+    <div class="login-header">
+      
+      <h2>👤Admin Login</h2>
+    </div>
 
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Email</mat-label>
-        <input matInput type="email" formControlName="email" />
+        <input matInput type="email" formControlName="email" placeholder="Enter Your Email" />
+        <mat-icon matSuffix>email</mat-icon>
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Password</mat-label>
-        <input matInput type="password" formControlName="password" />
+        <input matInput type="password" formControlName="password" placeholder="Enter Password" />
+        <mat-icon matSuffix>lock</mat-icon>
       </mat-form-field>
+      
 
       <button mat-raised-button color="primary" class="login-btn" type="submit" [disabled]="loginForm.invalid">
         🔑 Login
       </button>
     </form>
+
+    
   </mat-card>
 </div>

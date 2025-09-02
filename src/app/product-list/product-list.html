@@ -1,14 +1,39 @@
-<h2>📦 Product List</h2>
+<h2 class="page-title">📦 Product List</h2>
 
 <div class="toolbar">
-  <mat-form-field appearance="outline" class="search-field">
-    <mat-label>Search by category</mat-label>
-    <input matInput type="text" [(ngModel)]="searchCategory" />
+  
+  <mat-form-field appearance="outline" class="filter-field">
+    <mat-label>Filter by Category</mat-label>
+    <mat-select [(ngModel)]="selectedCategory">
+      <mat-option value="">All</mat-option>
+      <mat-option *ngFor="let cat of categories" [value]="cat">{{ cat }}</mat-option>
+    </mat-select>
   </mat-form-field>
 
+  <mat-form-field appearance="outline" class="sort-field">
+  <mat-label>Sort Products</mat-label>
+  <mat-select [(ngModel)]="sortOption" (selectionChange)="sortProducts()">
+    <mat-option value="">Default</mat-option>
+    <mat-option value="lowToHigh">Price: Low to High</mat-option>
+    <mat-option value="highToLow">Price: High to Low</mat-option>
+    <mat-option value="highRating">Rating: High to Low</mat-option>
+    <mat-option value="lowRating">Rating: Low to High</mat-option>
+  </mat-select>
+</mat-form-field>
+
+  
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Search by category, title, or ID</mat-label>
+    <input matInput type="text" [(ngModel)]="searchTerm" placeholder="e.g. groceries, sofa, 3" />
+    <button *ngIf="searchTerm" matSuffix mat-icon-button (click)="searchTerm=''">
+      <mat-icon>close</mat-icon>
+    </button>
+  </mat-form-field>
+
+  
   <div class="toolbar-buttons">
     <button mat-stroked-button color="primary" (click)="refreshProducts()">
-      <mat-icon>refresh</mat-icon> Refresh
+      <mat-icon>refresh</mat-icon> Get Original List
     </button>
     <button mat-raised-button color="accent" routerLink="/dashboard/products/add">
       <mat-icon>add</mat-icon> Add Product
@@ -16,16 +41,26 @@
   </div>
 </div>
 
-<!-- Animation applied here -->
-<div class="product-container" [@listAnimation]="products.length">
-  <mat-card class="product-card" *ngFor="let p of products | categoryFilter: searchCategory">
+
+<div *ngIf="loading" class="loading-container">
+  <mat-progress-spinner mode="indeterminate" color="primary"></mat-progress-spinner>
+  <p>Loading products...</p>
+</div>
+
+
+<div class="product-container" *ngIf="!loading" [@listAnimation]="filteredProducts.length"> 
+  <mat-card class="product-card" *ngFor="let p of filteredProducts">
     <img mat-card-image [src]="p.thumbnail" alt="{{ p.title }}">
+    
     <mat-card-content>
       <h3>{{ p.title }}</h3>
       <p><strong>ID:</strong> {{ p.id }}</p>
       <p><strong>Category:</strong> {{ p.category }}</p>
-      <p><strong>Price:</strong> ${{ p.price }}</p>
+      <p><strong>Price:</strong> $ {{ p.price }}</p>
+      <p><strong>stock: </strong>{{p.stock}}</p>
+      <p><strong>rating: </strong>{{p.rating}}</p>
     </mat-card-content>
+    
     <mat-card-actions class="actions">
       <button mat-raised-button color="primary" (click)="editProduct(p.id)">
         <mat-icon>edit</mat-icon> Edit
@@ -35,4 +70,11 @@
       </button>
     </mat-card-actions>
   </mat-card>
+</div>
+
+
+
+<div *ngIf="!loading && filteredProducts.length === 0" class="no-products">
+  <mat-icon>search_off</mat-icon>
+  <p>No products found.</p>
 </div>

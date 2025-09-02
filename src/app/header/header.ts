@@ -1,23 +1,28 @@
 import { Component } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
-
+import { ButtonSoundDirective } from '../directives/button-sound';
+import { Location } from '@angular/common';
 @Component({
   selector: 'app-header',
-  imports: [RouterModule],
+  imports: [RouterModule,ButtonSoundDirective],
   templateUrl: './header.html',
   styleUrl: './header.css'
 })
 export class Header {
 
-  constructor(private router: Router) {}
+  constructor(private router: Router,  private location: Location) {}
 
   logout() {
-    // Clear login/session data
+    
     localStorage.removeItem('isLoggedIn');
-    localStorage.removeItem('products'); // optional: clear products if you want
+    localStorage.removeItem('products'); 
 
-    // Redirect to login page
+    
     this.router.navigate(['/login']);
+  }
+
+    goBack() {
+    this.location.back();
   }
 
 }

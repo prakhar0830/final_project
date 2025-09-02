@@ -1,12 +1,37 @@
 <nav class="navbar">
-  <h3 class="logo"> Admin Dashboard</h3>
+  <div class="nav-left">
+    <button class="back-btn" (click)="goBack()">
+      <span class="back-icon">⬅</span>
+      <span class="back-text">Go Back</span>
+    </button>
+
+    <h3 class="logo">Admin Dashboard</h3>
+  </div>
+
   <ul class="nav-links">
-    <li><a routerLink="/dashboard/products">Show Products</a></li>
-    <li><a routerLink="/dashboard/products/add">Add Product</a></li>
-    <li><a routerLink="/dashboard/products/hide">Hide Product</a></li>
-    <li> <button mat-raised-button color="warn" (click)="logout()">
-      🚪 Logout
-    </button></li>
+    <li>
+      <a routerLink="/dashboard/products" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+        Show Products
+      </a>
+    </li>
+    <li>
+      <a routerLink="/dashboard/products/add" routerLinkActive="active-link">
+        Add Product
+      </a>
+    </li>
+    <li>
+      <a routerLink="/dashboard/products/hide" routerLinkActive="active-link">
+        Hide Product
+      </a>
+    </li>
+    <li>
+      <button class="logout-btn" (click)="logout()">
+        <span class="icon">🚪</span> Logout
+      </button>
+    </li>
   </ul>
 </nav>
-<router-outlet></router-outlet>
+
+<main class="content">
+  <router-outlet></router-outlet>
+</main>

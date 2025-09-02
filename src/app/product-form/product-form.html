@@ -1,5 +1,6 @@
+<div class="container">
 <div class="form-container">
-  <h2>{{ isEdit ? 'Edit Product' : 'Add New Product' }}</h2>
+  <h2>{{ isEdit ? '✏️ Edit Product' : '➕ Add New Product' }}</h2>
 
   <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
     
@@ -9,7 +10,7 @@
     </div>
 
     <div class="form-group">
-      <label for="price">Price (₹)</label>
+      <label for="price">Price ($)</label>
       <input id="price" type="number" formControlName="price" placeholder="Enter price" />
     </div>
 
@@ -18,20 +19,19 @@
       <input id="category" type="text" formControlName="category" placeholder="Enter category" />
     </div>
 
-    <!-- 📸 Image upload -->
     <div class="form-group">
       <label for="thumbnail">Product Image</label>
       <input type="file" id="thumbnail" accept="image/*" (change)="onFileSelected($event)" />
     </div>
 
-    <!-- Preview selected image -->
     <div class="image-preview" *ngIf="imagePreview">
       <p>Preview:</p>
       <img [src]="imagePreview" alt="Product Image Preview" />
     </div>
 
     <button type="submit" [disabled]="productForm.invalid" class="btn-submit">
-      {{ isEdit ? '✏️ Update Product' : '➕ Add Product' }}
+      {{ isEdit ? '💾 Update Product' : 'Add Product' }}
     </button>
   </form>
+</div>
 </div>

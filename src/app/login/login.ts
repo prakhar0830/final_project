@@ -5,11 +5,13 @@ import { Router } from '@angular/router';
 import { FormBuilder,FormGroup,Validator, } from '@angular/forms';
 import { MatCard } from "@angular/material/card";
 import { MatInputModule } from "@angular/material/input";
+import { ButtonSoundDirective } from '../directives/button-sound';
+import { MaterialModule } from "../material.module";
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule, MatCard, MatInputModule],
+  imports: [ReactiveFormsModule, CommonModule, MatCard, MatInputModule, ButtonSoundDirective, MaterialModule],
   templateUrl: './login.html',
   styleUrl: './login.css'
 })
@@ -27,8 +29,9 @@ export class Login {
   onSubmit() {
     if (this.loginForm.valid) {
       const { email, password } = this.loginForm.value;
+      
 
-      // Dummy authentication (replace with API call)
+      
       if (email === 'admin@example.com' && password === '123456') {
         localStorage.setItem('token', 'my-secret-token');
         this.router.navigate(['/dashboard']);

@@ -5,6 +5,7 @@ import { Dasboard } from './dasboard/dasboard';
 import { ProductList } from './product-list/product-list';
 import { ProductForm } from './product-form/product-form';
 import { HideProduct } from './hide-product/hide-product';
+import { ButtonSoundDirective } from './directives/button-sound';
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet],

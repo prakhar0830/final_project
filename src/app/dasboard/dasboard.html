@@ -1,3 +1,14 @@
-
-
 <app-header></app-header>
+
+<div *ngIf="isLandingPage">
+  <div class="dashboard-container">
+    <h1 class="dashboard-title">Welcome To Dashboard 🎉</h1>
+
+    <img src="/assets/crud_image.jpeg" alt="Dashboard Banner" class="dashboard-img">
+
+    <h2 class="dashboard-subtitle">
+      Manage your products easily with <span class="highlight">add</span>, 
+      <span class="highlight">edit</span>, and <span class="highlight">delete</span> options.
+    </h2>
+  </div>
+</div>
